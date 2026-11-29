@@ -6,6 +6,9 @@ Preflight fixed-line document pagination with indivisible paragraphs. This Blyx 
 
 A report can fit in aggregate yet overflow when a paragraph must stay together. Pack the measured paragraphs into the usable page area. [W3C, CSS fragmentation](https://www.w3.org/TR/css-break-3/)
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-lapwing](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-lapwing.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-lapwing)
+
 ## Editor extension
 
 Install **RahulChaube.blyx-lapwing** to run the worked example and use the framework’s function completions in a Blyx file. Open an empty `.blyx` file, enter `blyx-lapwing-demo`, then choose **Blyx: Run File**. [Editor downloads](https://www.blyx-lang.space/packages/lapwing#editor) · [Download the extension](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-lapwing-0.1.0.vsix) · [Starter with framework source](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-lapwing-starter-0.1.0.zip)
