@@ -1,0 +1,50 @@
+use std::cli;
+use std::text;
+use std::buffer;
+use lapwing;
+
+fn batch_numbers(raw: str) -> vector {
+    if raw == "[]" { return []; }
+    let parts = text_split(raw, ",");
+    let mut result = buffer_fill(args_len(parts), 0.0);
+    let mut i = 0;
+    while i < args_len(parts) {
+        let part = args_at(parts, i);
+        if !text_is_number(part) { return []; }
+        result = buffer_set(result, i, text_number(part));
+        i += 1;
+    }
+    result
+}
+
+pub fn lapwing_batch_header() -> str { "blocks\tpaper\ttop\tbottom\tline" }
+
+// A leading zero marks success. Nonzero status identifies a recoverable input problem.
+pub fn lapwing_batch_record(row: str) -> vector {
+    let fields = text_split(row, "\t");
+    if args_len(fields) != 5 { return [-1]; }
+    let raw_blocks = text_trim(args_at(fields, 0));
+    let blocks = batch_numbers(raw_blocks);
+    if len(blocks) == 0 && raw_blocks != "[]" { return [1]; }
+    let raw_paper = text_trim(args_at(fields, 1));
+    if !text_is_number(raw_paper) { return [2]; }
+    let paper = text_number(raw_paper);
+    let raw_top = text_trim(args_at(fields, 2));
+    if !text_is_number(raw_top) { return [3]; }
+    let top = text_number(raw_top);
+    let raw_bottom = text_trim(args_at(fields, 3));
+    if !text_is_number(raw_bottom) { return [4]; }
+    let bottom = text_number(raw_bottom);
+    let raw_line = text_trim(args_at(fields, 4));
+    if !text_is_number(raw_line) { return [5]; }
+    let line = text_number(raw_line);
+    let result = lapwing_paginate(blocks, paper, top, bottom, line);
+    if len(result) == 0 { return [-2]; }
+    let mut receipt = buffer_fill(len(result) + 1, 0.0);
+    let mut i = 0;
+    while i < len(result) {
+        receipt = buffer_set(receipt, i + 1, at(result, i));
+        i += 1;
+    }
+    receipt
+}

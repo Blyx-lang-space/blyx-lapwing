@@ -1,0 +1,7 @@
+use batch;
+
+fn main() {
+    println!(lapwing_batch_header());
+    println!(lapwing_batch_record("4,6,3\t120.0\t10.0\t10.0\t10.0"));
+    println!(lapwing_batch_record("[]\t40.0\t0.0\t0.0\t10.0"));
+}
